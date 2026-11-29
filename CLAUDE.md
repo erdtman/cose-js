@@ -14,11 +14,16 @@ git submodule update --init
 
 ## Common commands
 
-- **Lint:** `npx semistandard`
 - **Test:** `npm test`
-- **Lint + Test:** `npm test` (runs lint automatically via `pretest`)
+- **Coverage:** `npm run coverage`
+
+Both run on Node's built-in `node:test` runner. The only dev dependency is
+`jwk-to-pem`, which `test/rsa-pkcs-examples.js` uses.
 
 ## Code style
 
-- Follows [semistandard](https://github.com/standard/semistandard) (standard style with semicolons).
+- [semistandard](https://github.com/standard/semistandard) style — standard with
+  semicolons — followed by hand; the linter itself is no longer a dependency.
+  Two-space indent, single quotes, semicolons, a space before function
+  parentheses.
 - Use `async/await` over raw promises.
