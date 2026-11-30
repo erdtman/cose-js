@@ -14,7 +14,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/erdtman/COSE-JS.git"
+    "url": "git+https://github.com/erdtman/cose-js.git"
   },
   "keywords": [
     "COSE",
