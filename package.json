@@ -4,22 +4,17 @@
   "description": "JavaScript COSE implementation",
   "main": "lib/index.js",
   "types": "index.d.ts",
+  "files": [
+    "lib",
+    "index.d.ts"
+  ],
   "scripts": {
-    "clean": "rm -rf coverage/ .nyc_output/",
-    "pretest": "semistandard",
-    "lint:fix": "semistandard --fix",
     "test": "node --test ./test/*.js",
-    "coverage": "nyc node --test ./test/*.js",
-    "coveragehtml": "nyc report -r html",
-    "precoveragehtml": "npm run coverage",
-    "coveralls": "nyc report --reporter=text-lcov | coveralls",
-    "live": "live-server -q --port=4003 --ignorePattern='(js|css|png)$' coverage",
-    "watch": "watch 'npm run coveragehtml' test lib",
-    "dev": "npm-run-all -p --silent watch live"
+    "coverage": "node --test --experimental-test-coverage ./test/*.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/erdtman/COSE-JS.git"
+    "url": "git+https://github.com/erdtman/cose-js.git"
   },
   "keywords": [
     "COSE",
@@ -47,17 +42,9 @@
     "node-rsa": "^1.1.1"
   },
   "devDependencies": {
-    "jwk-to-pem": "^2.0.7",
-    "live-server": "^1.2.2",
-    "npm-run-all": "*",
-    "nyc": "^18.0.0",
-    "semistandard": "^17.0.0",
-    "watch": "*"
+    "jwk-to-pem": "^2.0.7"
   },
   "engines": {
     "node": ">=18.0"
-  },
-  "semistandard": {
-    "ignore": "tmp/**"
   }
 }

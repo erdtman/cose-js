@@ -14,11 +14,30 @@ git submodule update --init
 
 ## Common commands
 
-- **Lint:** `npx semistandard`
 - **Test:** `npm test`
-- **Lint + Test:** `npm test` (runs lint automatically via `pretest`)
+- **Coverage:** `npm run coverage`
+
+Both run on Node's built-in `node:test` runner. The only dev dependency is
+`jwk-to-pem`, which `test/rsa-pkcs-examples.js` uses.
+
+## Releasing
+
+Published from CI by `.github/workflows/publish.yml` using npm trusted
+publishing (OIDC); there is no `NPM_TOKEN`. Publishing a GitHub release
+triggers it. The workflow refuses a tag that disagrees with `package.json`,
+runs the tests, and *stages* the publish rather than making it public. A
+maintainer then approves the staged version on npmjs.com (account settings ->
+Staged Packages) or with `npm stage approve <stage-id>`, which needs
+interactive 2FA and deliberately cannot be done with the OIDC token. The stage
+id is printed in the workflow log.
+
+Note that `npm stage` needs npm 11.15.0+, so a machine on npm 10.x can only
+approve through the website.
 
 ## Code style
 
-- Follows [semistandard](https://github.com/standard/semistandard) (standard style with semicolons).
+- [semistandard](https://github.com/standard/semistandard) style — standard with
+  semicolons — followed by hand; the linter itself is no longer a dependency.
+  Two-space indent, single quotes, semicolons, a space before function
+  parentheses.
 - Use `async/await` over raw promises.
