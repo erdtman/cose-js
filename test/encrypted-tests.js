@@ -173,7 +173,7 @@ test('decrypt enc-fail-01', async () => {
   const example = loadExample('test/Examples/encrypted-tests/enc-fail-01.json');
   const key = b64url(example.input.encrypted.recipients[0].key.k);
   const data = example.output.cbor;
-  await assert.rejects(() => cose.encrypt.read(data, key), { message: 'Unknown tag, 995' });
+  await assert.rejects(() => cose.encrypt.read(data, key), { message: "Unexpected cbor tag, '995'" });
 });
 
 test('decrypt enc-fail-02', async () => {
